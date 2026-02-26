@@ -1,0 +1,24 @@
+from enum import Enum
+
+class NodeType(str, Enum):
+    COMPANY = "COMPANY"
+    SECTOR = "SECTOR"
+    INDUSTRY = "INDUSTRY"
+    METRIC = "METRIC"
+    TIME_POINT = "TIME_POINT"
+    SOURCE = "SOURCE"
+    CLAIM = "CLAIM"
+
+class EdgeType(str, Enum):
+    BELONGS_TO = "BELONGS_TO"
+    REPORTED_AT = "REPORTED_AT"
+    HAS_METRIC = "HAS_METRIC"
+    EXTRACTED_FROM = "EXTRACTED_FROM"
+    CAUSES = "CAUSES"
+    CORRELATES_WITH = "CORRELATES_WITH"
+
+class TrendDirection(str, Enum):
+    INCREASING = "INCREASING"
+    DECREASING = "DECREASING"
+    STABLE = "STABLE"
+    VOLATILE = "VOLATILE"

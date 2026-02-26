@@ -1,0 +1,119 @@
+factors:
+  - id: sbv_policy_rate
+    name: "SBV Policy Rate"
+    category: macro
+    description: "State Bank of Vietnam's benchmark interest rate"
+    measurable: true
+    fact_kg_metric_type: "policy_rate"
+  
+  - id: deposit_rate
+    name: "Deposit Interest Rate"
+    category: company
+    description: "Average interest rate banks pay on deposits"
+    measurable: true
+    fact_kg_metric_type: "deposit_interest_rate"
+  
+  - id: cost_of_funds
+    name: "Cost of Funds"
+    category: company
+    description: "Weighted average cost of bank funding sources"
+    measurable: true
+    fact_kg_metric_type: "cost_of_funds"
+  
+  - id: net_interest_margin
+    name: "Net Interest Margin (NIM)"
+    category: company
+    description: "Difference between interest earned and paid, as % of assets"
+    measurable: true
+    fact_kg_metric_type: "NIM"
+  
+  - id: net_interest_income
+    name: "Net Interest Income"
+    category: company
+    description: "Absolute interest income minus interest expense"
+    measurable: true
+    fact_kg_metric_type: "net_interest_income"
+  
+  - id: bank_profitability
+    name: "Bank Net Profit"
+    category: company
+    description: "Bottom-line profitability after all expenses"
+    measurable: true
+    fact_kg_metric_type: "net_profit"
+  
+  - id: bank_stock_valuation
+    name: "Bank Stock Valuation"
+    category: market
+    description: "Market valuation metric (P/B ratio)"
+    measurable: true
+    fact_kg_metric_type: "P/B"
+
+causal_links:
+  # Chain 1: Policy Rate -> NIM
+  - id: link_policy_to_deposit
+    cause_id: sbv_policy_rate
+    effect_id: deposit_rate
+    direction: POSITIVE
+    strength: 0.90
+    lag_days: 30
+    evidence: REGULATORY
+    confidence: 0.95
+    valid_regimes: [NORMAL, EXPANSION]
+    rationale: "Banks adjust deposit rates following SBV policy rate changes"
+  
+  - id: link_deposit_to_cof
+    cause_id: deposit_rate
+    effect_id: cost_of_funds
+    direction: POSITIVE
+    strength: 0.85
+    lag_days: 30
+    evidence: TEXTBOOK
+    confidence: 0.95
+    valid_regimes: [ALL]
+    rationale: "Deposits are primary funding source, directly affecting CoF"
+  
+  - id: link_cof_to_nim
+    cause_id: cost_of_funds
+    effect_id: net_interest_margin
+    direction: NEGATIVE
+    strength: 0.85
+    lag_days: 60
+    evidence: TEXTBOOK
+    confidence: 0.95
+    valid_regimes: [NORMAL]
+    rationale: "Higher funding cost compresses interest margin"
+  
+  # Chain 2: NIM -> Profitability
+  - id: link_nim_to_nii
+    cause_id: net_interest_margin
+    effect_id: net_interest_income
+    direction: POSITIVE
+    strength: 0.90
+    lag_days: 0
+    evidence: TEXTBOOK
+    confidence: 0.98
+    valid_regimes: [ALL]
+    rationale: "NIM directly determines net interest income given asset base"
+  
+  - id: link_nii_to_profit
+    cause_id: net_interest_income
+    effect_id: bank_profitability
+    direction: POSITIVE
+    strength: 0.80
+    lag_days: 90
+    evidence: EMPIRICAL
+    confidence: 0.90
+    valid_regimes: [NORMAL, EXPANSION]
+    rationale: "NII is largest component of bank earnings"
+
+  # Chain 3: Profitability -> Valuation
+  - id: link_profit_to_valuation
+    cause_id: bank_profitability
+    effect_id: bank_stock_valuation
+    direction: POSITIVE
+    strength: 0.75
+    lag_days: 30
+    evidence: EMPIRICAL
+    confidence: 0.85
+    valid_regimes: [NORMAL, EXPANSION]
+    rationale: "Higher earnings improve P/B ratio through retained earnings and sentiment"

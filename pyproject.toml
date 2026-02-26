@@ -1,0 +1,25 @@
+[tool.poetry]
+name = "ndvf-mvp"
+version = "0.1.0"
+description = "Numerical Data Validation Framework MVP"
+authors = ["Your Name <your.email@example.com>"]
+readme = "README.md"
+packages = [{include = "ndvf_mvp"}]
+
+[tool.poetry.dependencies]
+python = "^3.10"
+pydantic = "^2.0"
+networkx = "^3.0"
+pandas = "^2.0"
+click = "^8.0"
+vnstock = "^0.2.0" 
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^7.0"
+black = "^23.0"
+isort = "^5.0"
+mypy = "^1.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
